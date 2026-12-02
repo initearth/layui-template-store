@@ -1,0 +1,28 @@
+{
+  "name": "layui-template-store",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "基于 layui 与 mytsa-admin-iframe 的网页模板集合",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "postinstall": "node scripts/sync-mytsa.mjs",
+    "predev": "node scripts/sync-mytsa.mjs",
+    "dev": "node scripts/dev.mjs",
+    "prebuild": "node scripts/sync-mytsa.mjs",
+    "build": "node scripts/build.mjs",
+    "new": "node scripts/new.mjs",
+    "check": "node scripts/check.mjs",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@initearth/mytsa-admin-iframe": "github:initearth/mytsa-admin-iframe#v1.0.3",
+    "autoprefixer": "^10.4.21",
+    "eslint": "^9.39.1",
+    "postcss": "^8.5.6",
+    "postcss-cli": "^11.0.0",
+    "postcss-import": "^16.1.1"
+  }
+}

@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# mytsa dist 会自动同步到 src/；src 下只纳入本项目自有文件
+src/*
+!src/store/
+!src/iframe/
+src/iframe/*
+!src/iframe/gallery.html

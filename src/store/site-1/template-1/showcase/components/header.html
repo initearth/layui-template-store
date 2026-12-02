@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>header 组件演示</title>
+  <link rel="stylesheet" href="/component/layui/css/layui.css">
+  <link rel="stylesheet" href="/store/site-1/template-1/theme/addons/components/header/header.css">
+</head>
+<body>
+  <div style="padding:24px;">
+    <h2>header 组件</h2>
+    <div id="header-host"></div>
+  </div>
+  <script src="/component/layui/layui.js"></script>
+  <script>
+    layui.config({ base: '/store/site-1/template-1/theme/addons/modules/' }).extend({
+      'component-header': '/store/site-1/template-1/theme/addons/components/header/header'
+    });
+    layui.use(['component-header'], function () {
+      layui['component-header'].render('#header-host');
+    });
+  </script>
+</body>
+</html>

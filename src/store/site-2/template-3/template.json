@@ -1,0 +1,9 @@
+{
+  "id": "template-3",
+  "name": "表单示例模板",
+  "description": "包含常见表单元素的轻量专题模板。",
+  "tags": ["layui", "form", "topic"],
+  "updatedAt": "2026-12-02",
+  "modules": [],
+  "components": []
+}

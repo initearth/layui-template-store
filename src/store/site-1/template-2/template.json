@@ -1,0 +1,9 @@
+{
+  "id": "template-2",
+  "name": "数据卡片模板",
+  "description": "适合展示统计数据与简要图表的轻量模板。",
+  "tags": ["layui", "dashboard", "card"],
+  "updatedAt": "2026-12-02",
+  "modules": [],
+  "components": []
+}

@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>模板展示</title>
+  <link rel="stylesheet" href="/component/layui/css/layui.css">
+  <style>
+    body { background: #f5f7fa; }
+    .store-gallery { padding: 16px; }
+    .store-gallery-card.layui-card { border-radius: 8px; overflow: hidden; }
+    .store-gallery-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    .store-gallery-list { margin-top: 4px; }
+    .store-gallery-item { margin-bottom: 15px; }
+    .store-gallery-card-inner { background: #fff; border: 1px solid #eee; border-radius: 8px; overflow: hidden; transition: all .2s ease; }
+    .store-gallery-card-inner:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.08); }
+    .store-gallery-image { position: relative; display: block; height: 150px; overflow: hidden; background: #f0f2f5; }
+    .store-gallery-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .store-gallery-site { position: absolute; left: 8px; top: 8px; }
+    .store-gallery-body { padding: 12px 14px 14px; }
+    .store-gallery-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+    .store-gallery-desc { color: #666; font-size: 13px; line-height: 1.6; min-height: 42px; }
+    .store-gallery-tags { margin-top: 8px; }
+    .store-gallery-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .store-gallery-empty { padding: 48px 0; text-align: center; color: #999; }
+  </style>
+</head>
+<body>
+  <div class="store-gallery">
+    <div class="layui-card store-gallery-card">
+      <div class="layui-card-header store-gallery-head">
+        <span id="gallery-title">模板展示</span>
+        <span class="layui-badge layui-bg-gray" id="gallery-count">0 个模板</span>
+      </div>
+      <div class="layui-card-body">
+        <div id="gallery-list" class="layui-row layui-col-space15"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/component/layui/layui.js"></script>
+  <script>
+  (function () {
+    var params = new URLSearchParams(location.search);
+    var site = params.get('site');
+    var template = params.get('template');
+
+    function rootUrl(value) {
+      return '/' + String(value || '').replace(/^\/+/, '');
+    }
+
+    function escapeHtml(value) {
+      return String(value == null ? '' : value)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function render(list) {
+      var host = document.getElementById('gallery-list');
+      var count = document.getElementById('gallery-count');
+      var title = document.getElementById('gallery-title');
+
+      count.textContent = list.length + ' 个模板';
+      title.textContent = site ? '模板展示 - ' + escapeHtml(site) : '模板展示';
+
+      if (!list.length) {
+        host.innerHTML = '<div class="store-gallery-empty">暂无模板</div>';
+        return;
+      }
+
+      host.innerHTML = list.map(function (item) {
+        var tags = (item.tags || []).slice(0, 4).map(function (tag) {
+          return '<span class="layui-badge layui-bg-gray">' + escapeHtml(tag) + '</span>';
+        }).join(' ');
+
+        return [
+          '<div class="layui-col-xs12 layui-col-sm6 layui-col-md4 store-gallery-item">',
+            '<div class="store-gallery-card-inner">',
+              '<a class="store-gallery-image" href="' + rootUrl(item.entry) + '" target="_blank" title="打开子站">',
+                '<img src="' + rootUrl(item.preview) + '" alt="' + escapeHtml(item.name) + '">',
+                '<span class="layui-badge store-gallery-site">' + escapeHtml(item.siteName || item.site) + '</span>',
+              '</a>',
+              '<div class="store-gallery-body">',
+                '<div class="store-gallery-title">' + escapeHtml(item.name) + '</div>',
+                '<div class="store-gallery-desc">' + escapeHtml(item.description || '暂无描述') + '</div>',
+                '<div class="store-gallery-tags">' + tags + '</div>',
+                '<div class="store-gallery-actions">',
+                  '<a class="layui-btn layui-btn-sm" href="' + rootUrl(item.entry) + '" target="_blank">打开子站</a>',
+                  '<a class="layui-btn layui-btn-primary layui-btn-sm" href="' + rootUrl(item.showcase) + '" target="_blank">查看组件</a>',
+                '</div>',
+              '</div>',
+            '</div>',
+          '</div>',
+        ].join('');
+      }).join('');
+    }
+
+    fetch('/api/manifest.json')
+      .then(function (response) {
+        if (!response.ok) throw new Error('manifest load failed');
+        return response.json();
+      })
+      .then(function (list) {
+        var result = list || [];
+        if (site) result = result.filter(function (item) { return item.site === site; });
+        if (template) result = result.filter(function (item) { return item.id === template; });
+        render(result);
+      })
+      .catch(function () {
+        render([]);
+      });
+  })();
+  </script>
+</body>
+</html>

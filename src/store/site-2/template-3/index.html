@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>表单示例模板</title>
+  <link rel="stylesheet" href="/component/layui/css/layui.css">
+  <link rel="stylesheet" href="./theme/css/index.css">
+</head>
+<body class="store-template-3">
+  <div class="store-page">
+    <form class="layui-form" action="">
+      <div class="layui-form-item">
+        <label class="layui-form-label">用户名</label>
+        <div class="layui-input-block">
+          <input type="text" name="username" required lay-verify="required" placeholder="请输入用户名" class="layui-input">
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <label class="layui-form-label">角色</label>
+        <div class="layui-input-block">
+          <select name="role">
+            <option value="admin">管理员</option>
+            <option value="user">普通用户</option>
+          </select>
+        </div>
+      </div>
+      <div class="layui-form-item">
+        <div class="layui-input-block">
+          <button class="layui-btn" lay-submit lay-filter="store-form">提交</button>
+        </div>
+      </div>
+    </form>
+  </div>
+  <script src="/component/layui/layui.js"></script>
+  <script src="./theme/js/index.js"></script>
+</body>
+</html>

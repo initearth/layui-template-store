@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>admin 模块演示</title>
+  <link rel="stylesheet" href="/component/layui/css/layui.css">
+</head>
+<body>
+  <div style="padding:24px;">
+    <h2>admin 模块</h2>
+    <p>模块文件：theme/addons/modules/admin/index.js</p>
+    <button class="layui-btn" id="run-module">运行模块</button>
+    <p id="result"></p>
+  </div>
+  <script src="/component/layui/layui.js"></script>
+  <script>
+    layui.config({ base: '/store/site-1/template-1/theme/addons/modules/' }).extend({
+      admin: 'admin/index'
+    });
+    layui.use(['admin'], function () {
+      document.getElementById('run-module').addEventListener('click', function () {
+        document.getElementById('result').textContent = layui.admin.init();
+      });
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "template-1",
+  "name": "layui 基础模板",
+  "description": "包含主题样式、layui 扩展模块与组件的示例模板。",
+  "tags": ["layui", "base", "addons"],
+  "updatedAt": "2026-12-02",
+  "modules": [
+    {
+      "id": "admin",
+      "name": "后台模块"
+    }
+  ],
+  "components": [
+    {
+      "id": "header",
+      "name": "顶部导航"
+    }
+  ]
+}
